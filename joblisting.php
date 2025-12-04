@@ -22,6 +22,9 @@ $result = $conn->query($sql);
     <link rel="stylesheet" href="assets/site.css">
     <link rel="stylesheet" href="assets/joblisting.css">
 
+
+    <link rel="stylesheet" href="profile-setup/spinner.css">
+    
     <style>
         body {
             background: linear-gradient(#f3e8ff, #e3d1ff);
@@ -92,21 +95,44 @@ $result = $conn->query($sql);
             background-color:#5c33cf !important;
             
         }
+      #sidebarMenu {
+  flex-shrink: 0;
+  display: flex;
+  min-width: 80px;
+  width: 330px;
+  height: 20%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.3s ease;
+  z-index: 12;
+}
 
-        #sidebarMenu {
 
-            flex-shrink: 0;
-            display: flex;
-            min-width: 80px;
-            width: 330px;
-            min-height: 100vh;
-            overflow-y: auto;
-            overflow-x: hidden;
-            transition: width 0.3s ease;
-            z-index: 12;
-        }
+
+
+
+
+
+
     </style>
 </head>
+
+
+
+
+<!-- Hammering Preloader Modal -->
+<div id="hammerSpinnerModal" class="spinner-modal">
+  <div class="spinner-box">
+    <div class="hammer"></div>
+  </div>
+</div>
+
+
+
+
+
+
+
 
 <body>
 
@@ -181,6 +207,22 @@ $result = $conn->query($sql);
         </div>
 
     </div>
+
+
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const preloader = document.getElementById('hammerSpinnerModal');
+  preloader.style.transition = 'opacity 0.5s';
+  preloader.style.opacity = '0';
+  setTimeout(() => preloader.style.display = 'none', 500);
+});
+</script>
+
+
+
+
+
 
 </body>
 
